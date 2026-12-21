@@ -1,93 +1,31 @@
-﻿<div align="center">
+# DeskAlive Multi-Monitor · Unofficial build
 
-# DeskAlive
+This Windows x64 modification is based on [DeskAlive by Sajad Parvaneh](https://github.com/sajadp/deskalive/tree/825f7336ad2c7ad7b0988fd28dafc6b3e29ba13d). See [COPYRIGHT.md](COPYRIGHT.md) before redistribution. The original author has not endorsed this build.
 
-**Interactive wallpapers for Windows** · **والپیپر تعاملی ویندوز**
+## راهنمای فارسی
 
-[**Download for Windows x64**](https://github.com/sajadp/deskalive/releases/download/v0.3.1/DeskAlive-0.3.1-win-x64.zip) · [**دانلود نسخهٔ ویندوز**](https://github.com/sajadp/deskalive/releases/download/v0.3.1/DeskAlive-0.3.1-win-x64.zip) · [Release notes](https://github.com/sajadp/deskalive/releases/tag/v0.3.1) · [راهنمای فارسی](#فارسی)
+این نسخهٔ غیررسمی از یک یا دو نمایشگر پشتیبانی می‌کند. ابتدا نسخهٔ قبلی را از کنار ساعت ویندوز ببندید و با Win + P حالت Extend را انتخاب کنید.
 
-[![Two folders joining on a single island in DeskAlive](media/DeskAlive-Islands.webp)](https://github.com/sajadp/deskalive/raw/refs/heads/main/media/DeskAlive-Share-720p.mp4)
+- برای نمایش یک تصویر سراسری، «پیوسته» را بزنید و یک والپیپر انتخاب کنید.
+- برای دو تصویر مستقل، ابتدا «نمایشگر اصلی» و تم دلخواه را انتخاب کنید. سپس «نمایشگر دوم» را بزنید و تم دیگری انتخاب کنید.
+- «فعال‌کردن والپیپر» را بزنید. برای تغییر بعدی، تنظیمات را از کنار ساعت باز کنید.
 
-[**Watch the 32-second film**](https://github.com/sajadp/deskalive/raw/refs/heads/main/media/DeskAlive-Share-720p.mp4) · [**تماشای ویدیوی معرفی**](https://github.com/sajadp/deskalive/raw/refs/heads/main/media/DeskAlive-Share-720p.mp4) · [Full HD](https://github.com/sajadp/deskalive/releases/download/v0.3.0/DeskAlive-Launch-1080p.mp4)
+انتخاب‌ها به نقش اصلی و دوم در ویندوز وابسته‌اند. تنظیمات عملکرد و شعاع جزیره مشترک‌اند. نام تم‌ها و مسیر عکس‌های انتخابی در فایل محلی زیر ذخیره می‌شوند، حتی اگر اجرای خودکار خاموش باشد.
 
-</div>
+## Usage
 
-Move two folders together and their islands join. Guide a lighthouse beam across the ice. Hold the pointer still and a character smiles back. DeskAlive brings six interactive scenes to the space behind your Windows icons.
+Quit any existing DeskAlive instance from the system tray. Set Windows to Extend using Win + P. Choose Span for a continuous wallpaper, or select Primary and Secondary in turn and pick a theme for each. Activate the wallpaper once. Display assignments follow Windows primary and secondary roles. Power settings and island radius are shared.
 
-<div dir="rtl">
+Theme IDs and selected photo paths are stored in %LOCALAPPDATA%\DeskAlive\displays.json independently of launch at sign-in. Close the app and remove this file to reset display assignments.
 
-دو پوشه را به هم نزدیک کن تا جزیره‌هایشان یکی شوند. نور فانوس را روی آب بچرخان یا کنار یک گل مکث کن تا شب‌تاب‌ها دورش جمع شوند. با DeskAlive می‌توانی هر شش محیط را پیش از فعال‌سازی، در پنجرهٔ برنامه امتحان کنی.
+## Build and verification
 
-</div>
+On Windows x64 with the .NET Framework 4.x compiler, open PowerShell in the source directory and run the following.
 
-> **v0.3.1 · Unsigned preview** — Windows x64, .NET Framework 4.8, one display up to 3840 × 2160 at 100–150% scaling. Live attachment tested on Windows 11 build 28000 at 3440 × 1440. The 4K check ran offscreen.
->
-> نسخهٔ آزمایشی امضای دیجیتال ندارد. اتصال به دسکتاپ روی ویندوز ۱۱ با وضوح ۳۴۴۰ در ۱۴۴۰ بررسی شد. آزمون 4K خارج از دسکتاپ انجام شد.
+```powershell
+.\build.ps1 -Test
+```
 
-## Get started
+The build produces DeskAlive.exe. The separately packaged executable is named DeskAlive-Multi.exe. The original update checker points to upstream releases, which may omit these changes.
 
-1. [Download the portable ZIP](https://github.com/sajadp/deskalive/releases/download/v0.3.1/DeskAlive-0.3.1-win-x64.zip), extract it to a permanent folder and open `DeskAlive.exe`. Select **English** in the upper left if needed.
-2. Select a wallpaper. Move your pointer across the preview, or drag the sample folders in **Glow Lagoon**, **Polar Light** or **Liquid Glass**.
-3. Choose **Activate wallpaper**. Double-click the purple tray icon to reopen settings. Right-click for **Pause**, **Deactivate** or **Quit**.
-
-[Gallery and controls](media/gallery.png) · [English guide](Readme-en.txt) · [Build from source](BUILD.md) · [Test report](TESTS.md) · [SHA-256](https://github.com/sajadp/deskalive/releases/download/v0.3.1/SHA256SUMS.txt)
-
-## Six scenes to try
-
-| Wallpaper | Interaction |
-|---|---|
-| **Glow Lagoon** | Move folders closer to connect their islands. Lead a lantern fish around the coast. |
-| **Polar Light** | Aim the lighthouse beam while a dolphin swims its own route and penguins stroll on the ice. |
-| **Liquid Glass** | [Use your own photo](media/glass.png) and adjust blur, tint, spacing, refraction and corners. |
-| **Milo & Miro** | Pick one character. The eyes move first, then the head follows. Pause for a smile. |
-| **Snow Puff** | A little giant holding a heart follows your pointer and blinks. |
-| **Firefly Garden** | Brush through the stems. Pause beside a flower to make it bloom. |
-
-![A selection of characters and landscape animations](media/gallery.webp)
-
-*The demo uses scripted pointer movements, sample folders and a staged Windows desktop. DeskAlive renders the wallpaper reactions. The characters appear individually in the app.*
-
-## Privacy and control
-
-- Wallpaper rendering runs locally. No account, admin privileges or app telemetry. The app reads icon positions through Explorer and leaves your files and icon arrangement alone.
-- **Launch at sign-in** is off by default. Enabling it requires confirmation and saves the chosen settings and photo path locally. Turn it off before moving the folder.
-- **Check updates** contacts GitHub only when you click it. There is no automatic installer. GitHub’s latest stable release may exclude preview builds.
-- **Eco** reduces activity. If the desktop shell is unsupported, the preview remains available. See [testing notes](TESTS.md) for limitations.
-
-## فارسی
-
-<div dir="rtl">
-
-### راه‌اندازی سریع
-
-۱. [فایل ZIP ویندوز ۶۴ بیتی](https://github.com/sajadp/deskalive/releases/download/v0.3.1/DeskAlive-0.3.1-win-x64.zip) را در یک پوشهٔ ثابت از حالت فشرده خارج کن و فایل <bdi dir="ltr">DeskAlive.exe</bdi> را باز کن. برای اجرای والپیپر به اینترنت، حساب کاربری یا دسترسی مدیر نیاز نداری.
-
-۲. از بین شش تم یکی را انتخاب کن. در تالاب و قطب، پوشه‌های نمونه را جابه‌جا کن تا جزیره‌ها به هم وصل شوند. در حالت شیشه‌ای، عکس خودت را انتخاب کن و میزان ماتی، تیرگی، فاصله، شکست نور و گردی گوشه‌ها را تغییر بده.
-
-۳. «فعال‌کردن والپیپر» را بزن. برای باز کردن تنظیمات روی آیکن بنفش کنار ساعت دوبار کلیک کن. با راست‌کلیک می‌توانی انیمیشن را متوقف کنی، والپیپر را غیرفعال کنی یا از برنامه خارج شوی.
-
-### حریم خصوصی و سازگاری
-
-برنامه برای رسم جزیره‌ها مختصات آیکن‌ها را می‌خواند و چیدمان دسکتاپ را تغییر نمی‌دهد. اجرای خودکار پیش‌فرض خاموش است و فقط با تأیید تو فعال می‌شود. در این حالت تنظیمات و مسیر عکس روی رایانهٔ خودت ذخیره می‌شوند. پیش از جابه‌جایی پوشهٔ برنامه، این گزینه را خاموش کن.
-
-این نسخه برای یک نمایشگر تا وضوح ۳۸۴۰ در ۲۱۶۰ و مقیاس ۱۰۰ تا ۱۵۰ درصد طراحی شده و به دات‌نت فریم‌ورک ۴٫۸ نیاز دارد. اگر اتصال به دسکتاپ ممکن نباشد، همچنان می‌توانی از پیش‌نمایش استفاده کنی.
-
-[راهنمای کامل فارسی](Readme-fa.txt) · [تصویر تنظیمات](media/gallery.png) · [گزارش مشکل](https://github.com/sajadp/deskalive/issues/new/choose)
-
-</div>
-
-## Feedback
-
-[Report an issue](https://github.com/sajadp/deskalive/issues/new/choose) with your Windows build, display scale, theme and whether you used preview or desktop mode. Hide filenames and private icons in screenshots.
-
-If DeskAlive earned a spot on your desktop, a star helps others find it.
-
-<div dir="rtl">
-
-اگر DeskAlive روی دسکتاپت ماندگار شد، با یک ستاره کمک کن بقیه هم پیدایش کنند.
-
-</div>
-
-Made by [Sajad Parvaneh](https://sajadparvaneh.ir/) · ساختهٔ [سجاد پروانه](https://sajadparvaneh.ir/)
-
-[© 2026 Sajad Parvaneh · All rights reserved · تمامی حقوق محفوظ است](COPYRIGHT.md)
+Rendering and simulated independent display tests passed. Physical dual-monitor attachment and mixed DPI setups remain unverified. The upstream acceptance script assumes one display. The original documentation describes the upstream release.
