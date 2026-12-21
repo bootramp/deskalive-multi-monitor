@@ -8,11 +8,9 @@
 
 This unofficial fork of **[sajadp/deskalive](https://github.com/sajadp/deskalive)** adds independent wallpapers for two monitors and a shared panoramic mode.
 
-## [دانلود نسخهٔ ویندوز | Download for Windows x64](https://github.com/bootramp/deskalive-multi-monitor/releases)
+## [دانلود مستقیم نسخهٔ ویندوز | Download Windows x64 EXE](https://github.com/bootramp/deskalive-multi-monitor/releases/download/v0.3.1-multi.1/DeskAlive-Multi.exe)
 
-فایل **`DeskAlive-Multi.exe`** هنوز عمومی نشده است. پس از انتشار، از بخش **Assets** در صفحهٔ بالا دانلودش کنید.
-
-The Windows build is pending publication. Once released, select **`DeskAlive-Multi.exe`** under **Assets**.
+**DeskAlive-Multi.exe** · 23.3 MB · [v0.3.1-multi.1](https://github.com/bootramp/deskalive-multi-monitor/releases/tag/v0.3.1-multi.1)
 
 This Windows x64 modification is based on [DeskAlive by Sajad Parvaneh](https://github.com/sajadp/deskalive/tree/825f7336ad2c7ad7b0988fd28dafc6b3e29ba13d). See [COPYRIGHT.md](COPYRIGHT.md) before redistribution. The original author has not endorsed this build.
 
