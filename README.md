@@ -12,6 +12,8 @@ This unofficial fork of **[sajadp/deskalive](https://github.com/sajadp/deskalive
 
 **DeskAlive-Multi.exe** · 23.3 MB · [v0.3.1-multi.1](https://github.com/bootramp/deskalive-multi-monitor/releases/tag/v0.3.1-multi.1)
 
+![DeskAlive Multi-Monitor — انتخاب والپیپر برای نمایشگر اصلی و دوم](https://repository-images.githubusercontent.com/1505713357/1854b54c-2c7d-4010-bb0a-9699aa1fd65b)
+
 This Windows x64 modification is based on [DeskAlive by Sajad Parvaneh](https://github.com/sajadp/deskalive/tree/825f7336ad2c7ad7b0988fd28dafc6b3e29ba13d). See [COPYRIGHT.md](COPYRIGHT.md) before redistribution. The original author has not endorsed this build.
 
 ## راهنمای فارسی
