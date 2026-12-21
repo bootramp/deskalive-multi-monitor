@@ -1,5 +1,11 @@
 # DeskAlive Multi-Monitor · Unofficial build
 
+## [دانلود نسخهٔ ویندوز | Download for Windows x64](https://github.com/bootramp/deskalive-multi-monitor/releases)
+
+فایل **`DeskAlive-Multi.exe`** هنوز عمومی نشده است. پس از انتشار، از بخش **Assets** در صفحهٔ بالا دانلودش کنید.
+
+The Windows build is pending publication. Once released, select **`DeskAlive-Multi.exe`** under **Assets**.
+
 This Windows x64 modification is based on [DeskAlive by Sajad Parvaneh](https://github.com/sajadp/deskalive/tree/825f7336ad2c7ad7b0988fd28dafc6b3e29ba13d). See [COPYRIGHT.md](COPYRIGHT.md) before redistribution. The original author has not endorsed this build.
 
 ## راهنمای فارسی
