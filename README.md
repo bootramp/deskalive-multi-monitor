@@ -12,6 +12,10 @@ This unofficial fork of **[sajadp/deskalive](https://github.com/sajadp/deskalive
 
 **DeskAlive-Multi.exe** · 23.3 MB · [v0.3.1-multi.1](https://github.com/bootramp/deskalive-multi-monitor/releases/tag/v0.3.1-multi.1)
 
+**✅ این نسخه روی دو مانیتور واقعی آزمایش شد و در این چیدمان به‌درستی کار کرد.**
+
+**This build was tested on two physical monitors and worked as expected in that setup.**
+
 ![DeskAlive Multi-Monitor — انتخاب والپیپر برای نمایشگر اصلی و دوم](https://repository-images.githubusercontent.com/1505713357/1854b54c-2c7d-4010-bb0a-9699aa1fd65b)
 
 This Windows x64 modification is based on [DeskAlive by Sajad Parvaneh](https://github.com/sajadp/deskalive/tree/825f7336ad2c7ad7b0988fd28dafc6b3e29ba13d). See [COPYRIGHT.md](COPYRIGHT.md) before redistribution. The original author has not endorsed this build.
@@ -42,4 +46,4 @@ On Windows x64 with the .NET Framework 4.x compiler, open PowerShell in the sour
 
 The build produces DeskAlive.exe. The separately packaged executable is named DeskAlive-Multi.exe. The original update checker points to upstream releases, which may omit these changes.
 
-Rendering and simulated independent display tests passed. Physical dual-monitor attachment and mixed DPI setups remain unverified. The upstream acceptance script assumes one display. The original documentation describes the upstream release.
+Rendering and simulated independent display tests passed. Mixed-DPI setups remain unverified. The upstream acceptance script assumes one display. The original documentation describes the upstream release.
