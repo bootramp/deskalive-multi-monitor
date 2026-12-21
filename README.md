@@ -1,5 +1,13 @@
 # DeskAlive Multi-Monitor · Unofficial build
 
+## سازندهٔ اصلی DeskAlive · Original creator
+
+**[سجاد پروانه · Sajad Parvaneh (@sajadp)](https://github.com/sajadp)**
+
+این نسخه یک فورک غیررسمی از **[مخزن اصلی DeskAlive](https://github.com/sajadp/deskalive)** است. در این فورک، امکان انتخاب والپیپر جداگانه برای هر مانیتور و نمایش یک والپیپر پیوسته روی دو مانیتور اضافه شده است.
+
+This unofficial fork of **[sajadp/deskalive](https://github.com/sajadp/deskalive)** adds independent wallpapers for two monitors and a shared panoramic mode.
+
 ## [دانلود نسخهٔ ویندوز | Download for Windows x64](https://github.com/bootramp/deskalive-multi-monitor/releases)
 
 فایل **`DeskAlive-Multi.exe`** هنوز عمومی نشده است. پس از انتشار، از بخش **Assets** در صفحهٔ بالا دانلودش کنید.
