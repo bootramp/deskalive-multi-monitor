@@ -6,7 +6,7 @@ using System.Drawing.Drawing2D;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
-class Gaze{
+partial class Gaze{
  static int[][] offsets=new int[21][];
  public static Rectangle Active(Size size,int id){
   float k=size.Height/540f;
@@ -172,7 +172,7 @@ class Gaze{
   int col=(int)Math.Round(Clamp(hx)*15),row=(int)Math.Round(Clamp(hy)*9),index=id==13?0:295+col+31*row;
   bool head=index!=pose;
   if(!force&&!head&&Math.Abs(lid-previousLid)<.002f&&Math.Abs(grin-previousSmile)<.006f&&Math.Abs(ex-oldX)+Math.Abs(ey-oldY)<.001f&&Math.Abs(hx-oldU)+Math.Abs(hy-oldV)<.001f)return Rectangle.Empty;
-  if(head&&id!=13)Draw(land,id,index,false);
+  if(id==24){previousLid=lid;previousSmile=grin;pose=index;return Hero(frame,land,lid,force);} if(head&&id!=13)Draw(land,id,index,false);
   previousLid=lid;previousSmile=grin;pose=index;
   float z=frame.Height/540f;
   Rectangle dirty=force?new Rectangle(Point.Empty,frame.Size):head?Active(frame.Size,id):
@@ -200,5 +200,80 @@ static class Backdrop {
    g.Clear(Color.FromArgb(25,33,50));g.InterpolationMode=InterpolationMode.HighQualityBicubic;
    g.DrawImage(image,(canvas.Width-w)/2,(canvas.Height-h)/2,w,h);
   }
+ }
+}
+partial class Gaze {
+ static void Orb(Graphics g,int top,int bottom,float x,float y,float a,float b){
+  var box=new RectangleF(x-a,y-b,a*2,b*2);
+  using(var brush=new LinearGradientBrush(box,C(top),C(bottom),72f))g.FillEllipse(brush,box);
+ }
+ static void Spark(Graphics g,float x,float y,float a,int color){
+  using(var b=new SolidBrush(C(color)))g.FillPolygon(b,new PointF[]{new PointF(x,y-a),new PointF(x+a*.21f,y-a*.2f),new PointF(x+a*.75f,y),new PointF(x+a*.21f,y+a*.2f),new PointF(x,y+a),new PointF(x-a*.21f,y+a*.2f),new PointF(x-a*.75f,y),new PointF(x-a*.21f,y-a*.2f)});
+ }
+ public static void Night(Bitmap b){
+  using(var g=Graphics.FromImage(b)){
+   g.SmoothingMode=SmoothingMode.AntiAlias;
+   using(var sky=new LinearGradientBrush(new Rectangle(Point.Empty,b.Size),C(0x071637),C(0x5168bd),68f))g.FillRectangle(sky,0,0,b.Width,b.Height);
+   float z=Math.Min(b.Width/490f,b.Height/540f);
+   g.TranslateTransform(b.Width/2,b.Height/2);g.ScaleTransform(z,z);
+   float w=b.Width/z,h=b.Height/z;
+   Random rnd=new Random(433);
+   for(int i=0;i<220;i++){
+    float x=(float)(rnd.NextDouble()-.5)*w,y=(float)(rnd.NextDouble()-.5)*h;
+    if(i%13==0)Spark(g,x,y,3+i%6,0xc0fbff);else Dot(g,0xfffcf4,x,y,1,1,145);
+   }
+   for(int i=0;i<3;i++){
+    float x=i==1?255:-285+i*37,y=-107+i*57;
+    using(var pen=new Pen(C(0x8cfbff,150),2))g.DrawLine(pen,x,y,x+118,y-79);
+    Spark(g,x,y,7,0xfefeff);
+   }
+   for(int i=0;i<22;i++)Dot(g,0x63ffe5,0,-34,244-i*4,244-i*4,5);
+   using(var cape=new GraphicsPath()){
+    cape.AddBezier(-65,58,-157,40,-180,205,-347,164);
+    cape.AddBezier(-347,164,-165,315,-54,203,65,161);
+    using(var red=new LinearGradientBrush(cape.GetBounds(),C(0xff865d),C(0xaa1651),70f))g.FillPath(red,cape);
+   }
+   Dot(g,0x14244d,0,226,125,10,120);
+   foreach(int d in new[]{-1,1}){
+    Orb(g,0x39517c,0x0b102b,d*41,182,32,40);
+    Orb(g,0x567898,0x101531,d*85,121,32,47);
+    Dot(g,0x61ffe7,d*85,138,29,6);
+    Orb(g,0x314973,0x090c24,d*87,153,29,22);
+   }
+   Orb(g,0x334a71,0x090c23,0,117,79,71);
+   Orb(g,0xffbd66,0xe6344c,0,81,91,32);
+   Spark(g,0,129,29,0x60ffe8);Spark(g,0,129,15,0xffffff);
+  }
+ }
+ Rectangle Hero(Bitmap f,Bitmap bg,float lid,bool force){
+  float z=Math.Min(f.Width/490f,f.Height/540f);
+  int pad=(int)Math.Ceiling(z*220)+2;
+  var area=new Rectangle(Point.Empty,f.Size);
+  if(!force)area.Intersect(new Rectangle(f.Width/2-pad,f.Height/2-pad-((int)(z*50)),2*pad,2*pad));
+  using(var g=Graphics.FromImage(f)){
+   g.SetClip(area);g.DrawImage(bg,area,area,GraphicsUnit.Pixel);g.SmoothingMode=SmoothingMode.AntiAlias;
+   g.TranslateTransform(f.Width/2,f.Height/2);g.ScaleTransform(z,z);
+   float yaw=hx*.56f,pitch=hy*.35f,cos=(float)Math.Cos(yaw);
+   g.TranslateTransform(17*hx,-53+14*hy);g.RotateTransform(hx*8);
+   foreach(int d in new[]{-1,1}){
+    Orb(g,0xffdf8a,0xe75a30,145*d*cos,-2,25,48);
+    Dot(g,0x93fff4,150*d*cos,-2,14,30);
+   }
+   Orb(g,0xa0fff8,0x4666ad,0,0,153,137);
+   Orb(g,0x374779,0x070b21,0,1,149,133);
+   g.TranslateTransform(73*(float)Math.Sin(yaw),61*(float)Math.Sin(pitch));
+   g.ScaleTransform(cos,(float)Math.Cos(pitch));
+   Orb(g,0x070921,0x263957,0,10,128,88);
+   Spark(g,0,-89,28,0xffb95a);Spark(g,0,-89,14,0xfff8ca);
+   foreach(int d in new[]{-1,1}){
+    float px=d*56+ex*10,py=3+ey*10,open=1-lid;
+    for(int i=7;i>0;i--)Dot(g,0x21ffea,px,py,22+3*i,(31+3*i)*open+2,15);
+    Dot(g,0x42ffef,px,py,23,31*open+2);
+    Dot(g,0xf2ffff,px,py-2*open,15,24*open+1);
+    Dot(g,0xff8b86,d*83,43,14,5,120);
+   }
+   using(var pen=new Pen(C(0x93fff7),5)){pen.StartCap=pen.EndCap=LineCap.Round;g.DrawBezier(pen,-17,48-grin*7,-10,52+grin*10,10,52+grin*10,17,48-grin*7);}
+  }
+  return area;
  }
 }

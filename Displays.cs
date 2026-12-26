@@ -57,7 +57,7 @@ sealed partial class Lagoon {
    if(!File.Exists(choicesFile))return;
    var c=new JavaScriptSerializer().Deserialize<Choices>(File.ReadAllText(choicesFile));
    if(c.Slot<0||c.Slot>2||c.Themes.Length!=3||c.Photos.Length!=3)return;
-   foreach(int id in c.Themes)if(id!=23&&id!=22&&id!=20&&Array.IndexOf(Worlds.Ids,id)<0)return;
+   foreach(int id in c.Themes)if(id!=24&&id!=23&&id!=22&&id!=20&&Array.IndexOf(Worlds.Ids,id)<0)return;
    choices=c;if(c.Slot==0)c.Solo=false;UseChoice(c.Slot);
   }catch{saveError=true;}
  }
@@ -72,7 +72,7 @@ sealed partial class Lagoon {
  }
  void UseChoice(int slot){
   target=slot;chosen=choices.Themes[slot];photo=choices.Photos[slot];
-  current=chosen==23||chosen==22||chosen==20?0:Array.IndexOf(Worlds.Ids,chosen);drag=-1;
+  current=chosen==24||chosen==23||chosen==22||chosen==20?0:Array.IndexOf(Worlds.Ids,chosen);drag=-1;
  }
  void SelectTarget(int slot){
   if(slot==target)return;

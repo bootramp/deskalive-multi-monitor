@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Drawing;
 using System.Reflection;
@@ -37,9 +37,23 @@ sealed partial class Lagoon {
    var p=cat.Frame.GetPixel(336,260);
    for(int i=0;i<12;i++)cat.Tick(new Point(930,350),.06f);
    if(cat.Frame.GetPixel(336,260)==p)throw new Exception("motion");
+   Pick(0,24);
+   cat.Tick(new Point(120,270),.05f);
+   for(int i=0;i<20;i++)cat.Tick(new Point(120,270),.05f);
+   using(var left=cat.Frame.Clone(new Rectangle(Point.Empty,cat.Frame.Size),cat.Frame.PixelFormat)){
+    for(int i=0;i<20;i++)cat.Tick(new Point(840,270),.05f);
+    int diff=0;
+    for(int i=300;i<660;i+=4)for(int j=60;j<360;j+=4)
+     if(left.GetPixel(i,j)!=cat.Frame.GetPixel(i,j))diff++;
+    if(diff<200)throw new Exception("Shahab tracking");
+    Console.WriteLine("Shahab movement OK "+diff);
+   }
+   choices=new Choices();LoadChoices();
+   if(chosen!=24||current!=0)throw new Exception("Shahab restore");
    Console.WriteLine("Solo targeting, cat motion and persistence OK");
    Console.WriteLine("Independent themes, negative origin, saved choices and span OK");
   }finally{End();File.Delete(choicesFile);}
  }
 }
+
 

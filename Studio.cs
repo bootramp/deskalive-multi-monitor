@@ -4,7 +4,7 @@ using System.Drawing.Drawing2D;
 using System.Collections.Generic;
 
 sealed class Studio {
- public static bool Faces(int id){return id==23||id==22||id==10||id==13||id==20;}
+ public static bool Faces(int id){return id==24||id==23||id==22||id==10||id==13||id==20;}
  static Color C(int rgb,int a=255){return Habitat.C(rgb,a);}
  public static GraphicsPath Round(RectangleF r,float k){
   float d=Math.Min(Math.Min(r.Width,r.Height),k*2);var path=new GraphicsPath();
@@ -13,7 +13,7 @@ sealed class Studio {
  }
  public static bool Free(int id){return Faces(id)||id==21;}
  public static void Background(Bitmap canvas,int id){
-  if(id==23)BatmanPoster.Paint(canvas);else if(id==22)Kitten.Sky(canvas);else if(Faces(id))Gaze.Draw(canvas,id);
+  if(id==24)Gaze.Night(canvas);else if(id==23)BatmanPoster.Paint(canvas);else if(id==22)Kitten.Sky(canvas);else if(Faces(id))Gaze.Draw(canvas,id);
   else if(id==21)Garden.Sky(canvas);
   else Glass.Surface(canvas);
  }
