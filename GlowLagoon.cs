@@ -152,7 +152,7 @@ sealed partial class Lagoon:Form {
    panel.view.Set(local,instant);
   }
  }
- enum AttachmentIssue { Explorer, Monitors, Resolution, Scaling, Icons }
+ enum AttachmentIssue { Explorer, Missing, Monitors, Resolution, Scaling, Icons }
  AttachmentIssue issue;
  // Bound the three native-resolution scene buffers to 32 MiB each.
  internal static bool FitsDisplay(Size size){
@@ -164,8 +164,8 @@ sealed partial class Lagoon:Form {
    issue=AttachmentIssue.Explorer;
    desktop=SystemInformation.VirtualScreen;var size=desktop.Size;
    if(Screen.AllScreens.Length>2){issue=AttachmentIssue.Monitors;throw new NotSupportedException();}
-   if(!FitsDisplay(size)&&!(Screen.AllScreens.Length==2&&size.Width<=7680&&size.Height<=4320&&(long)size.Width*size.Height<=16588800)){issue=AttachmentIssue.Resolution;throw new NotSupportedException();}
-   Host.Find(true);
+   if(!choices.Solo&&!FitsDisplay(size)&&!(Screen.AllScreens.Length==2&&size.Width<=7680&&size.Height<=4320&&(long)size.Width*size.Height<=16588800)){issue=AttachmentIssue.Resolution;throw new NotSupportedException();}
+   if(choices.Solo)foreach(var screen in Screen.AllScreens)if(Includes(screen.Primary?1:2)&&(long)screen.Bounds.Width*screen.Bounds.Height>16588800){issue=AttachmentIssue.Resolution;throw new NotSupportedException();} Host.Find(true);
    if(desktop!=SystemInformation.VirtualScreen||!Host.Valid())throw new NotSupportedException();
    if(!Host.IsWindowVisible(Host.list)){issue=AttachmentIssue.Icons;throw new NotSupportedException();}
    float scale=Host.GetDpiForWindow(Host.list)/96f;
@@ -194,7 +194,7 @@ sealed partial class Lagoon:Form {
  }
  bool Exposed(){
   if(!Host.IsWindowVisible(Host.list))return false;
-  foreach(var screen in Screen.AllScreens){var z=screen.Bounds;
+  foreach(var panel in panels){var z=panel.bounds;
   for(int i=0;i<5;i++)for(int j=0;j<4;j++)if(Host.WindowFromPoint(new Point(z.Left+16+(z.Width-32)*i/4,z.Top+16+(z.Height-96)*j/3))==Host.list)return true;}
   return false;
  }

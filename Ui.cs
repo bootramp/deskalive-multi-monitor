@@ -68,7 +68,7 @@ sealed partial class Lagoon{
  Chip autostart=new Chip(),checkBtn=new Chip(),credit=new Chip();
  Label startupText=new Label(),releaseInfo=new Label(),version=new Label(),bendText=new Label(),curveText=new Label(),subtitle=new Label();
  Dial bend=new Dial{Value=68},curve=new Dial{Minimum=5,Maximum=44,Value=27};
- Chip boy=new Chip(),girl=new Chip(),choose=new Chip(),windows=new Chip(),min=new Chip(),close=new Chip();
+ Chip bat=new Chip(),kitten=new Chip(),boy=new Chip(),girl=new Chip(),choose=new Chip(),windows=new Chip(),min=new Chip(),close=new Chip();
  Label library=new Label(),option=new Label(),blurText=new Label(),tintText=new Label(),modeTitle=new Label();
  Label glassGap=new Label();
  Dial gap=new Dial{Minimum=0,Maximum=34,Value=13};
@@ -100,7 +100,7 @@ sealed partial class Lagoon{
   Place(autostart,709,456,92,34);Place(startupText,804,455,214,36);
   autostart.Click+=delegate{ToggleLogin();};
   Place(checkBtn,709,509,144,36);Place(version,856,509,162,36);
-  version.Text="DeskAlive   "+Releases.VersionText;version.Font=Face(14,true);
+  version.Text="0.3.1-multi.2";version.Font=Face(14,true);
   checkBtn.Click+=delegate{CheckRelease();};
   Place(releaseInfo,709,549,309,29);releaseInfo.ForeColor=Muted;releaseInfo.Font=Face(13);
   Place(credit,709,604,309,44);credit.Font=Face(13,true);
@@ -117,7 +117,7 @@ sealed partial class Lagoon{
   using(var p=Studio.Round(art.ClientRectangle,U(16)))art.Region=new Region(p);
   Place(tip,29,474,627,29);tip.ForeColor=Muted;tip.Font=Face(13);
   Place(option,410,514,246,36);option.Font=Face(14,true);
-  Place(boy,179,514,130,38);Place(girl,29,514,140,38);
+  Place(boy,29,514,79,38);Place(girl,114,514,79,38);Place(kitten,199,514,100,38);Place(bat,305,514,98,38);bat.Click+=delegate{Pick(0,23);};kitten.Click+=delegate{Pick(0,22);};
   Place(paddingTitle,359,517,297,32);Place(padding,30,517,298,31);
   Place(choose,29,505,96,32);Place(windows,130,505,106,32);
   Place(gap,29,540,119,27);Place(glassGap,152,540,84,27);
@@ -171,6 +171,7 @@ sealed partial class Lagoon{
  }
  string AttachmentMessage(){
   switch(issue){
+   case AttachmentIssue.Missing:return T("نمایشگر دوم متصل نیست.","Secondary display disconnected.");
    case AttachmentIssue.Monitors:return T("حداکثر دو نمایشگر می‌توانند فعال باشند.","Use up to two active displays.");
    case AttachmentIssue.Resolution:return T("وضوح ترکیبی نمایشگرها را کاهش دهید.","Reduce the combined display resolution.");
    case AttachmentIssue.Scaling:return T("مقیاس نمایشگر را بین ۱۰۰ تا ۱۵۰ درصد بگذار.","Set display scaling to 100–150%.");
@@ -180,10 +181,10 @@ sealed partial class Lagoon{
  }
  void Decorate(){
   for(int i=0;i<tiles.Length;i++){
-   tiles[i].Text=fa?Worlds.Fa[i]:Worlds.En[i];tiles[i].Selected=i==current;tiles[i].Invalidate();
+   tiles[i].Text=i==0?T("شخصیت‌ها","Characters"):fa?Worlds.Fa[i]:Worlds.En[i];tiles[i].Selected=i==current;tiles[i].Invalidate();
   }
-  bool cast=chosen==10||chosen==20,glass=chosen==11,faces=Studio.Faces(chosen);
-  title.Text=cast?(chosen==10?T("میلو","Milo"):T("میرو","Miro")):tiles[current].Text;
+  bool cast=chosen==23||chosen==22||chosen==10||chosen==20,glass=chosen==11,faces=Studio.Faces(chosen);
+  title.Text=chosen==23?T("بتمن","Batman"):chosen==22?T("پشمک","Pashmak"):cast?(chosen==20?T("میلو","Milo"):T("میرو","Miro")):tiles[current].Text;
   library.Text=T("مجموعهٔ والپیپرها","Wallpaper gallery");
   TargetLabels();
   tip.Text=faces?T("ماوس را روی تصویر حرکت بده تا شخصیت با نگاهش دنبالت کند.","Move across the preview to see the character follow your pointer."):
@@ -194,8 +195,8 @@ sealed partial class Lagoon{
   credit.Text=T("ساختهٔ سجاد پروانه   ↗","Made by Sajad Parvaneh   ↗");
   modeTitle.Text=T("حالت مصرف","Performance");
   foreach(var l in new[]{title,library,tip,status,option,modeTitle,paddingTitle,blurText,tintText,glassGap,bendText,curveText,releaseInfo,startupText}){l.RightToLeft=fa?RightToLeft.Yes:RightToLeft.No;l.TextAlign=ContentAlignment.MiddleLeft;}
-  boy.Text=T("پسر","Boy");girl.Text=T("دختر","Girl");option.Text=T("انتخاب شخصیت","Character");
-  boy.Visible=girl.Visible=option.Visible=cast;
+  boy.Text=T("میرو","Miro");girl.Text=T("میلو","Milo");option.Text=T("انتخاب شخصیت","Character");
+  bat.Text=T("بتمن","Batman");bat.Visible=cast;bat.Selected=chosen==23;bat.Invalidate();kitten.Text=T("پشمک","Pashmak");kitten.Selected=chosen==22;kitten.Invalidate();kitten.Visible=boy.Visible=girl.Visible=option.Visible=cast;
   girl.Selected=chosen==20;boy.Selected=chosen==10;boy.Invalidate();girl.Invalidate();
   padding.Visible=paddingTitle.Visible=chosen==0||chosen==16;
   option.Bounds=new Rectangle(U(410),U(514),U(246),U(36));option.ForeColor=Chip.Ink;
@@ -212,6 +213,7 @@ sealed partial class Lagoon{
   glassGap.Text=T("فاصله  ","Gap  ")+gap.Value;
   blurText.Text=T("ماتی  ","Blur  ")+blur.Value;tintText.Text=T("تیرگی  ","Tint  ")+(int)(tint.Value/1.6f)+"%";
   eco.Text=T("کم‌مصرف","Eco");balanced.Text=T("متعادل","Balanced");
+  if(chosen==23)tip.Text=T("بتمن در شب گاتهام • تصویر ثابت","Batman over Gotham • Still wallpaper");if(chosen==22)tip.Text=T("ماوس را حرکت بده تا پشمک سرش را بچرخاند.","Move the pointer to make Pashmak tilt its head.");
   eco.Selected=low;balanced.Selected=!low;eco.Invalidate();balanced.Invalidate();
   status.Text=error?AttachmentMessage():saver?T("ذخیرهٔ باتری روشن است","Battery Saver is enabled"):paused?T("توقف موقت","Paused"):active?T("فعال در منوی کنار ساعت","Running in the tray"):"";
   go.Text=active?T("بازگشت به دسکتاپ","Hide settings"):T("فعال‌کردن والپیپر","Activate wallpaper");
@@ -226,3 +228,5 @@ sealed partial class Lagoon{
   using(var brush=new SolidBrush(Color.Aquamarine))g.FillEllipse(brush,U(1003),U(19),U(5),U(5));
  }
 }
+
+

@@ -18,12 +18,23 @@ sealed partial class Lagoon {
  int target;
  public sealed class Choices {
   public int Slot;
+  public bool Solo;
   public int[] Themes={13,13,13};
   public string[] Photos=new string[3];
  }
  Choices choices=new Choices();
  string choicesFile=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"DeskAlive","displays.json");
+ readonly Chip solo=new Chip();
+ bool Includes(int slot){return !choices.Solo||slot==target;}
  void SetupTargets(){
+  Place(solo,215,14,192,35);solo.Font=Face(13,true);
+  solo.Click+=delegate{
+   if(target==0)UseChoice(1);
+   choices.Solo=!choices.Solo;
+   Remember();DropDemo();
+   if(active){bool held=paused;End();Start();paused=held;}
+   Settings();QueueSave();
+  };
   for(int i=0;i<3;i++){
    int slot=i;
    Place(targets[i],29+i*128,72,122,36);
@@ -32,6 +43,9 @@ sealed partial class Lagoon {
   }
  }
  void TargetLabels(){
+  solo.Selected=choices.Solo;
+  solo.Text=choices.Solo?T("✓ فقط همین نمایشگر","Only this display ✓"):T("فقط همین نمایشگر","Only this display");
+  solo.Invalidate();
   targets[0].Text=T("پیوسته","Span");
   targets[1].Text=T("نمایشگر اصلی","Primary");
   targets[2].Text=T("نمایشگر دوم","Secondary");
@@ -43,8 +57,8 @@ sealed partial class Lagoon {
    if(!File.Exists(choicesFile))return;
    var c=new JavaScriptSerializer().Deserialize<Choices>(File.ReadAllText(choicesFile));
    if(c.Slot<0||c.Slot>2||c.Themes.Length!=3||c.Photos.Length!=3)return;
-   foreach(int id in c.Themes)if(id!=20&&Array.IndexOf(Worlds.Ids,id)<0)return;
-   choices=c;UseChoice(c.Slot);
+   foreach(int id in c.Themes)if(id!=23&&id!=22&&id!=20&&Array.IndexOf(Worlds.Ids,id)<0)return;
+   choices=c;if(c.Slot==0)c.Solo=false;UseChoice(c.Slot);
   }catch{saveError=true;}
  }
  void Remember(){
@@ -58,11 +72,12 @@ sealed partial class Lagoon {
  }
  void UseChoice(int slot){
   target=slot;chosen=choices.Themes[slot];photo=choices.Photos[slot];
-  current=chosen==20?0:Array.IndexOf(Worlds.Ids,chosen);drag=-1;
+  current=chosen==23||chosen==22||chosen==20?0:Array.IndexOf(Worlds.Ids,chosen);drag=-1;
  }
  void SelectTarget(int slot){
   if(slot==target)return;
-  bool rebuild=active&&(slot==0||target==0);
+  bool rebuild=active&&(choices.Solo||slot==0||target==0);
+  if(slot==0)choices.Solo=false;
   UseChoice(slot);Remember();DropDemo();
   if(rebuild){
    bool held=paused;
@@ -88,7 +103,8 @@ sealed partial class Lagoon {
  }
  void AttachViews(float scale){
   if(target==0)AddView(desktop,0,scale);
-  else foreach(var screen in Screen.AllScreens)AddView(screen.Bounds,screen.Primary?1:2,scale);
+  else foreach(var screen in Screen.AllScreens)if(Includes(screen.Primary?1:2))AddView(screen.Bounds,screen.Primary?1:2,scale);
+  if(panels.Count==0){issue=AttachmentIssue.Missing;throw new NotSupportedException();}
   scene=panels[0].view;
   if(NeedsIcons())Read(true);
   foreach(var panel in panels){

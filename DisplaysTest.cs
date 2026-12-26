@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Drawing;
 using System.Reflection;
@@ -26,7 +26,20 @@ sealed partial class Lagoon {
    }
    choices=new Choices();LoadChoices();
    if(target!=2||chosen!=20||choices.Themes[1]!=10||choices.Themes[0]!=13)throw new Exception("save");
+   choices.Solo=true;
+   if(Includes(1)||!Includes(2))throw new Exception("secondary");
+   UseChoice(1);
+   if(!Includes(1)||Includes(2))throw new Exception("primary");
+   Pick(0,22);choices=new Choices();LoadChoices();
+   if(!choices.Solo||chosen!=22)throw new Exception("solo persistence");
+   var cat=a.view;
+   cat.Tick(Point.Empty,.09f);
+   var p=cat.Frame.GetPixel(336,260);
+   for(int i=0;i<12;i++)cat.Tick(new Point(930,350),.06f);
+   if(cat.Frame.GetPixel(336,260)==p)throw new Exception("motion");
+   Console.WriteLine("Solo targeting, cat motion and persistence OK");
    Console.WriteLine("Independent themes, negative origin, saved choices and span OK");
   }finally{End();File.Delete(choicesFile);}
  }
 }
+
